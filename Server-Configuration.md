@@ -1,10 +1,8 @@
-# Server Configuration
-
-## Setting up IPTables with CloudFlare
+# Setting up IPTables with CloudFlare
 ```
 apt-get install iptables-persistent
 ```
-
+## IPv4
 ```
 iptables -A INPUT -p tcp --tcp-flags ALL NONE -j DROP
 iptables -A INPUT -p tcp ! --syn -m state --state NEW -j DROP
@@ -16,6 +14,7 @@ for x in $(curl https://www.cloudflare.com/ips-v4); do iptables -I INPUT -p tcp 
 iptables -P OUTPUT ACCEPT
 iptables -P INPUT DROP
 ```
+## IPv6
 ```
 ip6tables -A INPUT -p tcp --tcp-flags ALL NONE -j DROP
 ip6tables -A INPUT -p tcp ! --syn -m state --state NEW -j DROP
@@ -27,6 +26,7 @@ for x in $(curl https://www.cloudflare.com/ips-v6); do ip6tables -I INPUT -p tcp
 ip6tables -P OUTPUT ACCEPT
 ip6tables -P INPUT DROP
 ```
+## Save and Restart
 ```
 iptables-save > /etc/iptables/rules.v4
 ip6tables-save > /etc/iptables/rules.v6
